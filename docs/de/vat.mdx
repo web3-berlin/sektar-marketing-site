@@ -1,0 +1,68 @@
+{/*
+  German translation of docs/vat.mdx; the English page is the source, and the
+  <Planned /> marks are the same. Planned on 2026-12-19 from
+  docs/superpowers/specs/2026-12-19-vat-country-design.md in sektar. Not checked
+  against the code and not run in the app. Not released yet, so every behaviour
+  stays marked. The law references are the law, not planned.
+  Where this page and the product disagree: docs/GAPS.md.
+*/}
+
+# Umsatzsteuer
+
+Die Umsatzsteuer in Sektar folgt heute Belgien: Rechnungspositionen bieten 21 %, 12 % und 6 % an, neue Positionen beginnen mit 21 %, und einige der rechtlichen Hinweise für Rechnungen ohne USt. nennen belgisches Recht.
+
+Das USt-Land ändert das. <Planned /> Sie wählen ein Land für Ihre Buchführung, und es bestimmt die Steuersätze und die rechtlichen Hinweise. <Planned /> Die Steuersätze können Sie weiterhin bearbeiten. <Planned />
+
+## Was das USt-Land bestimmt
+
+- Die Steuersätze, die eine Rechnungsposition anbietet. <Planned />
+- Den Steuersatz, mit dem eine neue Rechnungsposition beginnt: der Steuersatz der Position darüber, bei der ersten Position der Regelsteuersatz. <Planned />
+- Die erste Position im Formular Neue Rechnung, die mit dem Regelsteuersatz beginnt. <Planned />
+- Die USt. bei einer neuen Ausgabe, die Sektar aus dem Betrag mit dem Regelsteuersatz berechnet. <Planned />
+- Die rechtlichen Hinweise, die Sie für eine Position ohne USt. wählen können. <Planned />
+
+## Die Länder
+
+| Land | Steuersätze | Regelsteuersatz |
+| --- | --- | --- |
+| Deutschland | 19 %, 7 % <Planned /> | 19 % <Planned /> |
+| Belgien | 21 %, 12 %, 6 % | 21 % |
+
+Eine Buchführung ohne Land folgt Belgien, wie heute. <Planned />
+
+## Rechtliche Hinweise
+
+Die Hinweise, die in jedem EU-Land gelten, bleiben für jedes Land. <Planned /> Jedes Land fügt seine eigenen hinzu. <Planned /> Belgien behält die belgischen Hinweise, die es heute hat. <Planned /> Deutschland fügt eigene Formulierungen zum Reverse-Charge-Verfahren hinzu: eine für den Verkauf an ein Unternehmen in einem anderen EU-Land und eine für das Reverse-Charge-Verfahren innerhalb Deutschlands. <Planned />
+
+Für Deutschland fügt Sektar Hinweise hinzu, die diese Gesetze nennen: <Planned />
+
+| Fall | Gesetz |
+| --- | --- |
+| Reverse Charge, Unternehmen in einem anderen EU-Land | Art. 196 Richtlinie 2006/112/EG (MwStSystRL) |
+| Reverse Charge innerhalb Deutschlands | § 13b UStG |
+| Innergemeinschaftliche Lieferung | § 4 Nr. 1b, § 6a UStG |
+| Ausfuhr | § 4 Nr. 1a, § 6 UStG |
+| Nicht im Inland steuerbar | § 3a Abs. 2 UStG |
+| Umsatzsteuerfrei | § 4 UStG |
+| Kleinunternehmerregelung | § 19 UStG |
+
+Sektar bietet diese Hinweise an. <Planned /> Es sagt Ihnen nicht, welcher auf Ihre Rechnung zutrifft. <Planned />
+
+## Die Einstellung USt.
+
+Wählen Sie **Einstellungen → USt.**, um Ihr Land und die Steuersätze festzulegen. <Planned />
+
+- **Land:** Deutschland oder Belgien. <Planned />
+- **Steuersätze:** die Steuersätze, die Ihre Rechnungspositionen anbieten. Sektar füllt sie aus dem Land aus, und Sie können sie bearbeiten. Trennen Sie die Steuersätze mit Kommas; der erste ist der Regelsteuersatz. <Planned />
+
+Wählen Sie **Steuersätze des Landes verwenden**, um die Steuersätze des Landes zurückzusetzen. <Planned /> Auch beim Wechsel des Landes werden die Steuersätze dieses Landes wieder eingesetzt: Steuersätze, die Sie bearbeitet haben, werden ersetzt. <Planned />
+
+## Bestehende Rechnungen und Ausgaben
+
+Wenn Sie das Land oder die Steuersätze ändern, ändern sich Rechnungen und Ausgaben nicht, die Sie schon haben. Sie behalten ihre Steuersätze und ihre rechtlichen Hinweise. <Planned />
+
+## Was Sektar noch nicht kann
+
+- Steuersätze, die sich im Lauf der Zeit ändern. Sektar verwendet einen Satz von Steuersätzen: die aus der Einstellung. <Planned />
+- Die USt-Regeln für den Verkauf an Verbraucher in anderen EU-Ländern (OSS).
+- Andere Länder als Deutschland und Belgien.

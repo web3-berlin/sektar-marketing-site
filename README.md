@@ -66,7 +66,7 @@ site shipped.
 ## The documentation
 
 `docs/<slug>.mdx` holds the pages, and `lib/docs.ts` lists them, which drives the
-navigation, the sitemap and each page's metadata. `app/docs/` serves them inside
+navigation, the sitemap and each page's metadata. `app/[locale]/docs/` serves them inside
 the site's own header and footer (`components/site-frame.tsx`), with the header's
 links pointed back at the home page. MDX is compiled into the build, so `docs/`
 isn't needed at run time.
@@ -75,6 +75,32 @@ isn't needed at run time.
 `<Planned />` and `<Placeholder>`. The pages' styling is in the design system's
 `site.css`, like the rest of the site. The Docs link in the header and footer is
 in its `site.html`, so a change to either goes through `pnpm sync:design-system`.
+
+## Languages
+
+English is at `/`, German under `/de` (next-intl, `localePrefix: "as-needed"`).
+`proxy.ts` sends every page to `app/[locale]/`; `/api/` and files keep their
+addresses. A first visit to an unprefixed page goes by `Accept-Language`, and a
+language that differs from it is remembered for a year (next-intl's `NEXT_LOCALE`
+cookie; next-intl sets it only when the page's language isn't the browser's, so
+it also follows a visit to a `/de` address, not only the switch): the switch links to `/en/…` or `/de/…`, which records the choice and
+redirects to the page's own address. `lib/localized-path.ts` has the addresses,
+the hreflang alternates and the sitemap's entries.
+
+The site's texts are in `messages/<lang>.json`. The verbatim sections stay the
+design system's markup: the `Verbatim` keys hold their texts, in English exactly
+as `site.html` has them, and `lib/translate-html.ts` swaps them as the page is
+served. `pnpm test` fails when a language misses a key, when an English text is no
+longer in the sections, or when a text in the sections has no German, so a copy
+change from `pnpm sync:design-system` is updated there too.
+
+The home page's texts are in `messages/<lang>.json` too. The docs are
+`docs/<slug>.mdx` in English and `docs/de/<slug>.mdx` in German (the overview is
+`docs/index.mdx` and `docs/de/index.mdx`). A page with no German file is shown in
+English under `/de`, with a note that it isn't available in German yet
+(`lib/doc-fallback.ts`). A page's title and description in German are the `de`
+entry in `lib/docs.ts`; each of the two is optional and falls back to the
+English.
 
 ## The three ways to start
 
