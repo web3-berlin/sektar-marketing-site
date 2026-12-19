@@ -53,6 +53,18 @@ export const DOCS: readonly DocPage[] = [
     preliminary: true,
   },
   {
+    slug: "business",
+    de: {
+      title: "Ihr Unternehmen",
+      description:
+        "Ihre Unternehmensdaten in Sektar: wo Sie sie eingeben und wie neue Rechnungen, der Verkäufer-Editor und das USt-Land sie verwenden.",
+    },
+    title: "Your business",
+    description:
+      "Your business details in Sektar: where you enter them, and how new invoices, the seller editor and the VAT country use them.",
+    preliminary: true,
+  },
+  {
     slug: "languages",
     title: "Languages",
     description:
