@@ -81,3 +81,14 @@ The home page's copy is in `sektar-design-elements/design-system/site.html`.
 | No published image | The quick start builds from source. The release image is built for Vetra as the App's `host` artifact | `hosts/cli`, `sektar/.github/workflows/vetra.yml` |
 | Two Docker paths | `hosts/cli/Dockerfile` is the real one. The root `Dockerfile` and `docker/` are the project template's: a generic Connect and switchboard, still built by `sync-and-publish.yml` | Remove them, or say what they are for |
 | The Compose file may break without a Google client | It mounts two client files by default. If they're missing, Docker creates directories at those paths, and the relay check counts that as "own client mounted". Not run | `hosts/cli/docker-compose.yml`, `hosts/cli/oauth-relay.js` |
+
+## Crypto wallets
+
+Planned on 2026-12-19 from `sektar/docs/superpowers/specs/2026-12-19-crypto-wallets-design.md`. None of it is built; the page is [crypto-wallets.mdx](crypto-wallets.mdx).
+
+| Gap | Today | Where |
+| --- | --- | --- |
+| Wallet accounts | Planned, not built. No account kind for a wallet, and no setup under Integrations | `sektar`, branch `feat/crypto-wallets` |
+| Wallet sync | Planned, not built. Nothing reads Etherscan | `sektar`, branch `feat/crypto-wallets` |
+| Wallet matching | Planned, not built. No automatic match of a transfer to an invoice | `sektar`, branch `feat/crypto-wallets` |
+| Paying addresses | Planned, not built. Contacts have no paying addresses | `sektar`, branch `feat/crypto-wallets` |

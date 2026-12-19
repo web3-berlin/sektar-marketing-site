@@ -19,6 +19,13 @@ export const DOCS: readonly DocPage[] = [
       "The Sektar Desktop App, Sektar Cloud and Self-hosted Sektar compared: who runs each one, and where your documents are.",
     preliminary: true,
   },
+  {
+    slug: "crypto-wallets",
+    title: "Crypto wallets",
+    description:
+      "Bring stablecoin payments from your Ethereum wallets into Sektar next to your bank transactions, valued in your currency and matched to invoices.",
+    preliminary: true,
+  },
 ];
 
 export const docBySlug = (slug: string) => DOCS.find((doc) => doc.slug === slug);
