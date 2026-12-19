@@ -1,0 +1,104 @@
+{/*
+  Planned on 2026-12-19 from docs/superpowers/specs/2026-12-19-crypto-wallets-design.md in sektar; not yet in the product.
+  Nothing here was run. Every behaviour on this page is planned.
+  Matching, own wallets, adding a wallet again and paying addresses were read from the code on sektar's feat/crypto-wallets branch (2026-12-19), not run.
+  Where this page and the product disagree: docs/GAPS.md.
+*/}
+
+# Crypto wallets
+
+Some clients pay in stablecoins. Sektar can watch the Ethereum addresses you receive and pay with, and bring those payments in next to your bank transactions. <Planned />
+
+From there they are valued in your books' currency and matched to invoices, the way bank transactions are. <Planned />
+
+## What you need
+
+- **A free Etherscan API key.** Sektar reads the chain through Etherscan, and the key is yours, not ours. <Planned />
+- **Your wallet's address.** It starts with `0x`. <Planned />
+
+Sektar watches an address and nothing else. It never asks for a private key, a seed phrase or a signature, so it can't move your funds or sign anything. <Planned />
+
+Etherscan sees which addresses are asked about, and with which key. Sektar keeps your key out of your documents, and out of its logs and error messages. <Planned />
+
+## Adding a wallet
+
+1. Open **Integrations**, then **Add**, then **Bank transactions**, and choose **Crypto wallet**: *Stablecoins on Ethereum*. <Planned />
+2. Choose **Watch only**. Sektar can see USDC, USDT, DAI and EURC transfers in and out of the address. It can't move funds or sign anything. <Planned />
+3. If you've saved an Etherscan key on this computer before, pick it under **Etherscan connection**. When only one works, it's already picked. <Planned />
+4. To use a new key instead, paste your **Etherscan API key** and choose **Check key**. If Sektar shows a saved key, choose **Use another key** first. <Planned />
+5. Enter the **Wallet address**. Sektar checks its capital letters, which are a checksum, and says so if they don't match: copy the address again from your wallet. <Planned />
+6. Under **Which tokens?**, choose the tokens to watch. <Planned />
+7. Under **Linked clients**, choose the clients who pay into or are paid from this wallet. One wallet can serve several clients. <Planned />
+8. Under **Check every**, choose **15 minutes**, **hour**, **6 hours** or **day**. It's every hour unless you change it. <Planned />
+
+Connecting the same address twice isn't allowed. <Planned />
+
+To add a token later, remove the wallet and add it again with the new token ticked. The tokens it had keep their accounts and everything already brought in, and their syncs go on from where they stopped. The new token gets an account of its own. <Planned />
+
+The same goes when you remove a wallet and add it again for any other reason: nothing is brought in twice. The clients you pick when you add it again are the ones it's linked to. <Planned />
+
+## What comes in
+
+Sektar brings in transfers of four tokens on Ethereum: USDC, USDT, DAI and EURC. Only the real tokens count, found by their contract address, which you can see on the token's page on Etherscan: <Planned />
+
+| Token | Contract on Ethereum | Booked as |
+| --- | --- | --- |
+| USDC | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` | USD <Planned /> |
+| USDT | `0xdAC17F958D2ee523a2206206994597C13D831ec7` | USD <Planned /> |
+| DAI | `0x6B175474E89094C44Da98b954EedeAC495271d0F` | USD <Planned /> |
+| EURC | `0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c` | EUR <Planned /> |
+
+Each wallet gets one account per token, shown as **Crypto wallet**, so each account adds up to what the chain says for that token. <Planned />
+
+Each transfer becomes a transaction on that account:
+
+- Money in is a plus, money out is a minus. <Planned />
+- The date is the time of the block it was in. <Planned />
+- The counterparty is the other address, with the client's name next to it when Sektar knows whose it is. <Planned />
+- The reference is the transaction hash. **View on Etherscan** opens it. <Planned />
+- A transfer is brought in once the chain has settled on it, about 13 minutes after it was made, so a transfer that is later undone never appears. It shows up at the first check on your schedule after that, or when you choose **Sync now**: with a check every hour, up to about an hour and a quarter after it was made. <Planned />
+
+Sektar ignores everything else: other tokens, including look-alikes that carry the name USDC but have another contract, zero-value transfers that scammers send to copy a real address, transfers to yourself, and any ETH you hold. <Planned />
+
+## Value in your currency
+
+USD-pegged tokens (USDC, USDT, DAI) are booked as USD, one for one, and EURC as EUR. <Planned />
+
+Sektar converts to your books' currency with the daily rate it already keeps, for the day of the booking. <Planned />
+
+## Matching to invoices
+
+An incoming transfer is matched to an invoice on its own only when exactly one open invoice you sent fits. When Sektar knows the client for the sending address, only that client's invoices count, even if the wallet is linked to other clients. When it doesn't, the invoices of the wallet's linked clients count. <Planned />
+
+The invoice has to be for the same amount including tax, to within 0.01, in the currency of the account. It has to be issued on or before the day the money came, and nothing may have been paid on it yet. A credit note is never matched. <Planned />
+
+If two invoices fit, none fits, or the invoice is in another currency (a EUR invoice paid in USDC, say), Sektar leaves the transfer for you to match by hand. <Planned />
+
+If two payments fit the same invoice, Sektar matches neither and leaves the invoice open. That holds whether both came in at once, or one came in earlier, on or after the day the invoice was issued, and is still waiting for you to match it. <Planned />
+
+Money between your own wallets in Sektar is never matched to an invoice, and never named after a client. <Planned />
+
+Sektar can't tell when money comes from your own account at an exchange, though. A withdrawal from there looks like anyone else's payment, so if it's the same amount as an invoice that fits, it can be matched to it. If that happens, unmatch the transfer and remove the payment it recorded on the invoice. <Planned />
+
+When you match a payment by hand, Sektar remembers the sender's address as one of that client's **Paying addresses**, and tells you it did. The next payment from that address names the client. If others pay from that address too, an exchange's say, remove it on the client's contact page. <Planned />
+
+You can see, **Add address** to and remove paying addresses on the client's contact page. If more than one client has the same address, Sektar names none of them. <Planned />
+
+A paying address names the payments that come in after you add it. Transfers already brought in keep the counterparty they had. <Planned />
+
+## Syncing
+
+Sektar checks for new transfers on the schedule you chose, and when you choose **Sync now**. <Planned />
+
+It asks only for what is new, and never brings in the same transfer twice. <Planned />
+
+The first sync reads the wallet's whole history, so a new account adds up to the wallet's balance. <Planned />
+
+## What Sektar doesn't do
+
+- Other chains. Only Ethereum for now. <Planned />
+- ETH itself, or tokens other than the four above. <Planned />
+- Gas fees as expenses. <Planned />
+- NFTs. <Planned />
+- Sending funds or signing anything. <Planned />
+- Reading your balance from the chain. The balance is the sum of the transfers it has brought in. <Planned />

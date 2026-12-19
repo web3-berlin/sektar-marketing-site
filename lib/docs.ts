@@ -29,6 +29,18 @@ export const DOCS: readonly DocPage[] = [
     preliminary: true,
   },
   {
+    slug: "crypto-wallets",
+    title: "Crypto wallets",
+    description:
+      "Bring stablecoin payments from your Ethereum wallets into Sektar next to your bank transactions, valued in your currency and matched to invoices.",
+    de: {
+      title: "Stablecoin-Zahlungen",
+      description:
+        "Stablecoin-Zahlungen von Ihren Ethereum-Wallets in Sektar übernehmen: neben Ihren Banktransaktionen, in Ihrer Währung bewertet und Rechnungen zugeordnet.",
+    },
+    preliminary: true,
+  },
+  {
     slug: "e-invoices",
     de: {
       title: "E-Rechnungen",

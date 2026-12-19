@@ -1,0 +1,106 @@
+{/*
+  German translation of docs/crypto-wallets.mdx; the English page is the source, and the
+  <Planned /> marks are the same. Planned on 2026-12-19 from
+  docs/superpowers/specs/2026-12-19-crypto-wallets-design.md in sektar; not yet in the product.
+  Nothing here was run. Every behaviour on this page is planned.
+  Matching, own wallets, adding a wallet again and paying addresses were read from the code on sektar's feat/crypto-wallets branch (2026-12-19), not run.
+  Where this page and the product disagree: docs/GAPS.md.
+*/}
+
+# Krypto-Wallets
+
+Einige Kunden zahlen in Stablecoins. Sektar kann die Ethereum-Adressen beobachten, auf denen Sie Zahlungen erhalten und von denen Sie zahlen, und diese Zahlungen neben Ihren Banktransaktionen übernehmen. <Planned />
+
+Von dort werden sie in der Währung Ihrer Buchführung bewertet und Rechnungen zugeordnet, so wie Banktransaktionen. <Planned />
+
+## Was Sie brauchen
+
+- **Einen kostenlosen Etherscan-API-Schlüssel.** Sektar liest die Chain über Etherscan, und der Schlüssel gehört Ihnen, nicht uns. <Planned />
+- **Die Adresse Ihrer Wallet.** Sie beginnt mit `0x`. <Planned />
+
+Sektar beobachtet eine Adresse und nichts sonst. Es fragt nie nach einem privaten Schlüssel, einer Seed-Phrase oder einer Signatur, kann also weder Ihr Guthaben bewegen noch etwas signieren. <Planned />
+
+Etherscan sieht, nach welchen Adressen gefragt wird und mit welchem Schlüssel. Sektar hält Ihren Schlüssel aus Ihren Dokumenten, Protokollen und Fehlermeldungen heraus. <Planned />
+
+## Eine Wallet hinzufügen
+
+1. Öffnen Sie **Integrationen**, dann **Hinzufügen**, dann **Banktransaktionen**, und wählen Sie **Krypto-Wallet**: *Stablecoins auf Ethereum*. <Planned />
+2. Wählen Sie **Nur beobachten**. Sektar sieht USDC-, USDT-, DAI- und EURC-Transfers von und zu der Adresse. Es kann kein Guthaben bewegen und nichts signieren. <Planned />
+3. Wenn Sie schon einmal einen Etherscan-Schlüssel auf diesem Computer gespeichert haben, wählen Sie ihn unter **Etherscan-Verbindung**. Funktioniert nur einer, ist er bereits gewählt. <Planned />
+4. Um stattdessen einen neuen Schlüssel zu verwenden, fügen Sie Ihren **Etherscan-API-Schlüssel** ein und wählen **Schlüssel prüfen**. Zeigt Sektar einen gespeicherten Schlüssel, wählen Sie zuerst **Anderen Schlüssel verwenden**. <Planned />
+5. Geben Sie die **Wallet-Adresse** ein. Sektar prüft ihre Groß- und Kleinschreibung, die eine Prüfsumme ist, und meldet es, wenn sie nicht passt: kopieren Sie die Adresse erneut aus Ihrer Wallet. <Planned />
+6. Wählen Sie unter **Welche Token?** die Token, die beobachtet werden sollen. <Planned />
+7. Wählen Sie unter **Verknüpfte Kunden** die Kunden, die in diese Wallet einzahlen oder von ihr bezahlt werden. Eine Wallet kann mehrere Kunden bedienen. <Planned />
+8. Wählen Sie unter **Prüfen alle** **15 Minuten**, **Stunde**, **6 Stunden** oder **Tag**. Es ist jede Stunde, wenn Sie nichts ändern. <Planned />
+
+Dieselbe Adresse zweimal zu verbinden ist nicht erlaubt. <Planned />
+
+Um später einen Token hinzuzufügen, entfernen Sie die Wallet und fügen sie erneut hinzu, mit dem neuen Token angehakt. Die bisherigen Token behalten ihre Konten und alles, was schon übernommen wurde, und ihre Synchronisierungen setzen dort fort, wo sie aufgehört haben. Der neue Token erhält ein eigenes Konto. <Planned />
+
+Dasselbe gilt, wenn Sie eine Wallet aus einem anderen Grund entfernen und erneut hinzufügen: nichts wird doppelt übernommen. Die Kunden, die Sie beim erneuten Hinzufügen wählen, sind die, mit denen sie verknüpft ist. <Planned />
+
+## Was hereinkommt
+
+Sektar übernimmt Transfers von vier Token auf Ethereum: USDC, USDT, DAI und EURC. Nur die echten Token zählen, erkannt an ihrer Contract-Adresse, die Sie auf der Seite des Tokens bei Etherscan sehen: <Planned />
+
+| Token | Contract auf Ethereum | Gebucht als |
+| --- | --- | --- |
+| USDC | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` | USD <Planned /> |
+| USDT | `0xdAC17F958D2ee523a2206206994597C13D831ec7` | USD <Planned /> |
+| DAI | `0x6B175474E89094C44Da98b954EedeAC495271d0F` | USD <Planned /> |
+| EURC | `0x1aBaEA1f7C830bD89Acc67eC4af516284b1bC33c` | EUR <Planned /> |
+
+Jede Wallet erhält ein Konto pro Token, angezeigt als **Krypto-Wallet**, sodass jedes Konto die Summe dessen ergibt, was die Chain für diesen Token sagt. <Planned />
+
+Jeder Transfer wird zu einer Transaktion auf diesem Konto:
+
+- Geld, das hereinkommt, ist ein Plus, Geld, das hinausgeht, ein Minus. <Planned />
+- Das Datum ist der Zeitpunkt des Blocks, in dem der Transfer stand. <Planned />
+- Die Gegenpartei ist die andere Adresse, mit dem Namen des Kunden daneben, wenn Sektar weiß, wem sie gehört. <Planned />
+- Die Referenz ist der Transaktions-Hash. **Auf Etherscan ansehen** öffnet ihn. <Planned />
+- Ein Transfer wird übernommen, sobald die Chain ihn bestätigt hat, etwa 13 Minuten nach der Ausführung, sodass ein Transfer, der später rückgängig gemacht wird, nie erscheint. Er erscheint bei der ersten Prüfung nach Ihrem Zeitplan danach oder wenn Sie **Jetzt synchronisieren** wählen: bei einer Prüfung jede Stunde bis zu etwa eine Stunde und eine Viertelstunde nach der Ausführung. <Planned />
+
+Sektar ignoriert alles andere: andere Token, auch Fälschungen, die den Namen USDC tragen, aber einen anderen Contract haben, Transfers über null, die Betrüger senden, um eine echte Adresse zu kopieren, Transfers an Sie selbst und jedes ETH, das Sie halten. <Planned />
+
+## Wert in Ihrer Währung
+
+USD-gebundene Token (USDC, USDT, DAI) werden eins zu eins als USD gebucht und EURC als EUR. <Planned />
+
+Sektar rechnet mit dem Tageskurs, den es ohnehin führt, für den Tag der Buchung in die Währung Ihrer Buchführung um. <Planned />
+
+## Zuordnung zu Rechnungen
+
+Ein eingehender Transfer wird einer Rechnung nur dann von selbst zugeordnet, wenn genau eine offene Rechnung passt, die Sie gesendet haben. Kennt Sektar den Kunden zur sendenden Adresse, zählen nur die Rechnungen dieses Kunden, auch wenn die Wallet mit anderen Kunden verknüpft ist. Kennt es ihn nicht, zählen die Rechnungen der verknüpften Kunden der Wallet. <Planned />
+
+Die Rechnung muss über denselben Betrag einschließlich Steuer lauten, auf 0,01 genau, in der Währung des Kontos. Sie muss am oder vor dem Tag ausgestellt sein, an dem das Geld kam, und es darf darauf noch nichts bezahlt sein. Eine Gutschrift wird nie zugeordnet. <Planned />
+
+Passen zwei Rechnungen, passt keine oder lautet die Rechnung auf eine andere Währung (etwa eine EUR-Rechnung, bezahlt in USDC), überlässt Sektar den Transfer Ihnen zur Zuordnung von Hand. <Planned />
+
+Passen zwei Zahlungen zur selben Rechnung, ordnet Sektar keine zu und lässt die Rechnung offen. Das gilt, ob beide zugleich kamen oder eine früher, am oder nach dem Tag der Rechnungsstellung, und noch darauf wartet, dass Sie sie zuordnen. <Planned />
+
+Geld zwischen Ihren eigenen Wallets in Sektar wird nie einer Rechnung zugeordnet und nie nach einem Kunden benannt. <Planned />
+
+Sektar kann allerdings nicht erkennen, wenn Geld von Ihrem eigenen Konto bei einer Börse kommt. Eine Auszahlung von dort sieht aus wie die Zahlung von jemand anderem. Hat sie denselben Betrag wie eine passende Rechnung, kann sie dieser zugeordnet werden. Falls das geschieht, heben Sie die Zuordnung des Transfers auf und entfernen die Zahlung, die er auf der Rechnung erfasst hat. <Planned />
+
+Wenn Sie eine Zahlung von Hand zuordnen, merkt sich Sektar die Adresse des Absenders als eine der **Zahlungsadressen** dieses Kunden und sagt Ihnen das. Die nächste Zahlung von dieser Adresse nennt den Kunden. Zahlen auch andere von dieser Adresse, etwa eine Börse, entfernen Sie sie auf der Kontaktseite des Kunden. <Planned />
+
+Sie können Zahlungsadressen auf der Kontaktseite des Kunden ansehen, mit **Adresse hinzufügen** hinzufügen und entfernen. Hat mehr als ein Kunde dieselbe Adresse, nennt Sektar keinen von ihnen. <Planned />
+
+Eine Zahlungsadresse benennt die Zahlungen, die nach ihrem Hinzufügen eingehen. Transfers, die schon übernommen wurden, behalten die Gegenpartei, die sie hatten. <Planned />
+
+## Synchronisierung
+
+Sektar prüft auf neue Transfers nach dem Zeitplan, den Sie gewählt haben, und wenn Sie **Jetzt synchronisieren** wählen. <Planned />
+
+Es fragt nur nach dem, was neu ist, und übernimmt nie denselben Transfer zweimal. <Planned />
+
+Die erste Synchronisierung liest die gesamte Historie der Wallet, sodass ein neues Konto die Summe des Wallet-Guthabens ergibt. <Planned />
+
+## Was Sektar nicht tut
+
+- Andere Chains. Vorerst nur Ethereum. <Planned />
+- ETH selbst oder andere Token als die vier oben. <Planned />
+- Gas-Gebühren als Ausgaben. <Planned />
+- NFTs. <Planned />
+- Guthaben senden oder etwas signieren. <Planned />
+- Ihr Guthaben von der Chain lesen. Das Guthaben ist die Summe der Transfers, die es übernommen hat. <Planned />
