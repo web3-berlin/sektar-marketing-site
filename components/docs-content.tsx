@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import {
   Children,
   cloneElement,
@@ -6,6 +7,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { headingId } from "@/lib/heading-id";
 
 /* What Markdown renders to in the documentation, on the design system's classes
    (mdx-components.tsx hands these to every page in docs/). */
@@ -27,10 +29,7 @@ function textOf(node: ReactNode): string {
 
 /** A section heading, with the id its links need. */
 export function SectionHeading({ children, ...props }: ComponentProps<"h2">) {
-  const id = textOf(children)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+  const id = headingId(textOf(children));
   return (
     <h2 id={id} {...props}>
       {children}
@@ -81,18 +80,20 @@ export function DocsTable({ children }: WithChildren) {
 
 /** Marks something we mean to do that isn't there yet (docs/README.md). */
 export function Planned() {
-  return <span className="sk-badge sk-badge--mint site-docs__planned">Planned</span>;
+  const t = useTranslations("Docs");
+  return <span className="sk-badge sk-badge--mint site-docs__planned">{t("planned")}</span>;
 }
 
 /** A section still to be written; its children say what it will cover. */
 export function Placeholder({ children }: WithChildren) {
+  const t = useTranslations("Docs");
   return (
     <div className="sk-alert">
       <svg className="sk-icon" aria-hidden="true">
         <use href="#i-info" />
       </svg>
       <div>
-        <div className="sk-alert__title">To be written</div>
+        <div className="sk-alert__title">{t("toBeWritten")}</div>
         {children}
       </div>
     </div>

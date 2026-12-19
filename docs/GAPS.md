@@ -119,3 +119,15 @@ Planned on 2026-12-19. The page `business` was written first; the code is on
 | One source for your details | Planned, not released: the New invoice form and **Use them** take your business details, and fall back to the most recent outgoing invoice without a name. Today they always copy from that invoice | `sektar` spec, goal 3 |
 | Bank details as payment instructions | Planned, not released: a new sales invoice gets a credit transfer with your IBAN, BIC and account holder | `sektar` spec, goal 3 |
 | VAT country follows the business country | Planned, not released: with no VAT country set, Germany or Belgium as business country decides the VAT profile | `sektar` spec, goal 4 |
+
+## Languages
+
+Planned on 2026-12-19. The page `languages` was written first, in English and
+German; the code is on `sektar`'s `feat/i18n` branch and not released. The spec
+is `docs/superpowers/specs/2026-12-19-i18n-app-design.md` in `sektar`.
+
+| Gap | Today | Where |
+| --- | --- | --- |
+| Language setting | Planned, not released: **Settings → Language** with English and Deutsch, which changes the screens without a reload and replaces the browser's language | `sektar` spec, goals 1, 2 |
+| Default from the browser | Planned, not released: the first start uses the browser's language, German or else English | `sektar` spec, goal 2 |
+| Printed invoices | Planned, not released: they stay in their own language whatever the screens use | `sektar` spec, goal 3 |

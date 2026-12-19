@@ -1,0 +1,55 @@
+{/*
+  German translation of docs/business.mdx; the English page is the source, and the
+  <Planned /> marks are the same. Planned on 2026-12-19 from
+  docs/superpowers/specs/2026-12-19-business-details-design.md in sektar. Not
+  checked against the code and not run in the app. Not released yet, so every new
+  behaviour stays marked. The paragraph on how Sektar fills in your details today
+  is from the product as it is.
+  Where this page and the product disagree: docs/GAPS.md.
+*/}
+
+# Ihr Unternehmen
+
+Sektar hat heute keinen Ort für Ihre eigenen Unternehmensdaten. Eine neue Rechnung übernimmt Ihre Daten aus Ihrer letzten ausgehenden Rechnung, ebenso **Übernehmen** im Verkäufer-Editor. Bei neuen Büchern oder nach einem Umzug sind sie falsch, bis Sie sie auf einer Rechnung von Hand korrigieren.
+
+Ihre Unternehmensdaten ändern das. <Planned /> Sie geben sie einmal an einer Stelle ein, und Sektar verwendet sie für jede Rechnung, die Sie mit Neue Rechnung beginnen. <Planned />
+
+## Was Sie eingeben
+
+Wählen Sie **Einstellungen → Unternehmen**. <Planned /> Die Felder sind in drei Gruppen aufgeteilt. <Planned /> Jedes wird gespeichert, wenn Sie es verlassen. <Planned />
+
+| Gruppe | Felder |
+| --- | --- |
+| Unternehmen | Name, Straße, Adresszeile 2, Postleitzahl, Ort, Region, Land, E-Mail, Telefon <Planned /> |
+| Steuer | USt-IdNr., Steuernummer, Unternehmensnummer <Planned /> |
+| Bank | IBAN, BIC, Kontoinhaber <Planned /> |
+
+Das Land ist ein zweistelliger Code, etwa DE oder BE. <Planned /> Alles andere zeigt neben dem Feld einen Fehler an. <Planned />
+
+Sektar bereinigt, was Sie eingeben. <Planned /> Das Land und die USt-IdNr. werden in Großbuchstaben gesetzt, und die USt-IdNr. und die IBAN verlieren ihre Leerzeichen. <Planned /> Die Steuernummer bleibt so, wie Sie sie eingegeben haben, ohne Leerzeichen an den Enden. <Planned /> Lassen Sie ein Feld leer, um es zu löschen. <Planned />
+
+## Wo Sektar sie verwendet
+
+- **Neue Rechnung:** das Formular trägt Sie als Verkäufer ein. <Planned />
+- **Übernehmen:** die Schaltfläche im Verkäufer-Editor trägt dieselben Daten ein. <Planned />
+
+Beide verwenden Ihre Unternehmensdaten, wenn diese einen Namen haben. <Planned /> Ohne Namen kopieren sie aus Ihrer letzten ausgehenden Rechnung, wie heute. <Planned /> Sind nur einige Felder ausgefüllt, verwendet Sektar diese, und leere Felder löschen nichts auf der Rechnung. <Planned />
+
+## Bankdaten auf neuen Rechnungen
+
+Wenn Sie eine IBAN festgelegt haben, erhält eine neue Verkaufsrechnung Ihre Bankdaten als Zahlungsanweisung: eine Überweisung mit Ihrer IBAN, Ihrer BIC und Ihrem Kontoinhaber. <Planned />
+
+## Das USt-Land
+
+Wenn Ihre Buchführung kein USt-Land hat und Ihr Unternehmensland Deutschland oder Belgien ist, folgt das USt-Land Ihrem Unternehmensland. <Planned /> Ein USt-Land, das Sie unter [Einstellungen → USt.](/de/docs/vat) gewählt haben, gilt immer. <Planned />
+
+## Bestehende Rechnungen
+
+Wenn Sie Ihre Unternehmensdaten ändern, ändern sich Rechnungen nicht, die Sie schon haben. <Planned /> Sie behalten die Daten, mit denen sie erstellt wurden. <Planned />
+
+## Was nicht abgedeckt ist
+
+- Ein Logo.
+- Mehr als ein Unternehmen in denselben Büchern.
+- Das Layout der Rechnung.
+- Eine Kontaktperson.
