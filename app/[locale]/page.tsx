@@ -1,15 +1,18 @@
 import { redirect } from "next/navigation";
+import { getLocale } from "next-intl/server";
 import { SiteController } from "@/components/site-controller";
-import { loadSiteHtml } from "@/lib/site-html";
+import { localizedPath } from "@/lib/localized-path";
+import { localizedSiteHtml } from "@/lib/site-html";
 
 type Props = { searchParams: Promise<{ env?: string | string[] }> };
 
 export default async function Home({ searchParams }: Props) {
   // A link to someone's environment asks them to sign in first.
   const { env } = await searchParams;
-  if (typeof env === "string") redirect(`/login?env=${encodeURIComponent(env)}`);
+  if (typeof env === "string")
+    redirect(localizedPath(`/login?env=${encodeURIComponent(env)}`, await getLocale()));
 
-  const site = loadSiteHtml();
+  const site = await localizedSiteHtml();
   return (
     <>
       {/* The verbatim sections of the design system's site prototype. Trusted,

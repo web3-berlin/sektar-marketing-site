@@ -6,7 +6,9 @@ onlyBuiltDependencies:
   - esbuild
   - protobufjs
 ignoredBuiltDependencies:
+  - "@parcel/watcher"
   - "@reown/appkit"
+  - "@swc/core"
   - bufferutil
   - keccak
   - unrs-resolver
