@@ -1,0 +1,151 @@
+{/*
+  German translation of docs/where-sektar-runs.mdx; the English page is the
+  source, and the <Planned /> marks are the same. Checked on 2026-10-31 against
+  sektar at 6ec66e6 and the v1.0.2 release. Read from the code, not run. The
+  table's rows come from:
+  - hosts/desktop/host.js, hosts/cli/host.js, hosts/cli/README.md
+  - .github/workflows/desktop.yml; the release's assets
+  The Desktop App's Signing in, Where your documents are, Settings, Telemetry and
+  Configuring Renown sections were run on Windows, with qa/desktop/acceptance.mjs
+  in sektar and a stand-in for Renown. The official Renown wasn't tried.
+  The Desktop App's install steps and Google sign-in (2026-11-03) are planned:
+  read from the fix/desktop-release-pipeline branches of sektar and powerhouse,
+  and from a run of v1.0.7 on a Mac.
+  Where this page and the product disagree: docs/GAPS.md.
+*/}
+
+# Wo Sektar läuft
+
+Sie können Sektar auf drei Arten betreiben. Sie unterscheiden sich darin, wer es am Laufen hält und wo Ihre Dokumente liegen.
+
+Sektar Cloud und selbst gehostetes Sektar sind dieselbe Software. Der einzige Unterschied ist, wer sie betreibt: wir oder Sie. Die Sektar Desktop-App ist anders gebaut: Sie hält alles auf Ihrem Computer, und Sie nutzen sie auf diesem Computer.
+
+Jede davon ist ein eigenes Sektar. Dokumente werden nicht zwischen ihnen synchronisiert.
+
+|  | Sektar Desktop-App [Herunterladen](/de/download) | Sektar Cloud [Mein Sektar öffnen](/de/login?want=vetra) | Selbst gehostetes Sektar [Einrichten](#selbst-gehostetes-sektar) |
+| --- | --- | --- | --- |
+| Was es ist | Eine App, die Sie auf Ihrem Computer installieren | Ihr eigenes Sektar, für Sie bei Vetra gehostet | Sektar in Containern, auf einem Server, den Sie betreiben |
+| Wie Sie starten | Laden Sie das Installationsprogramm für macOS (Apple Silicon), Windows oder Linux (.deb) herunter | Melden Sie sich mit Renown an und geben Sie einen Einladungscode ein | Bauen Sie das Image aus dem [Quellcode](https://github.com/powerhouse-inc/sektar) und starten Sie es mit Docker Compose |
+| Ohne Internet | Ihre Dokumente bleiben verfügbar. Verbundene Konten warten, bis Sie wieder online sind | Nicht verfügbar | Sie können sich nicht anmelden |
+
+Verbundene Konten in Sektar Cloud funktionieren noch nicht vollständig: Eine neue Umgebung kann sich bei Google anmelden und daraus lesen, kann aber das Gelesene nicht speichern.
+
+Die heruntergeladene Desktop-App bringt die Google-Anmeldung von Sektar mit, sodass sie Gmail und Google Kalender verbinden kann. <Planned />
+
+Google hat die App von Sektar noch nicht verifiziert, daher können nur Konten auf unserer Testliste Gmail oder Google Kalender verbinden.
+
+Um Sektar zuerst auszuprobieren, nutzen Sie die kostenlose Option auf der [Startseite](/de#start). Sie läuft in einem Browser-Tab und speichert Ihre Dokumente in diesem Browser.
+
+## Sektar Desktop-App
+
+Laden Sie das Installationsprogramm für Ihren Computer von der [Download-Seite](/de/download) herunter. Sektar ist noch nicht von einem registrierten Entwickler signiert, daher bittet Ihr Computer Sie, beim ersten Öffnen zu bestätigen. <Planned />
+
+- **macOS (Apple Silicon):** Öffnen Sie die `.dmg` und ziehen Sie Sektar in den Ordner Programme. Beim ersten Öffnen sagt macOS, dass es nicht auf schädliche Software prüfen kann. Öffnen Sie die **Systemeinstellungen**, dann **Datenschutz & Sicherheit**, und wählen Sie **Dennoch öffnen**.
+- **Windows:** Starten Sie das Installationsprogramm. Wenn SmartScreen es stoppt, wählen Sie **Weitere Informationen** und dann **Trotzdem ausführen**.
+- **Linux:** Installieren Sie die `.deb`.
+
+Zum Aktualisieren installieren Sie die neue Version über die alte. Ihre Identitäten und Dokumente bleiben, wo sie sind. <Planned />
+
+### Anmelden
+
+Sektar fragt beim Start, wer Sie sind, bevor irgendetwas anderes läuft. <Planned />
+
+- **Renown** ist der empfohlene Weg. Ihr Browser öffnet sich, damit Sie Sektar bestätigen. Nach der Anmeldung funktioniert Sektar auch ohne Internet.
+- **Ein lokaler Schlüssel** ist ein Ethereum-Schlüssel, der auf Ihrem Computer liegt und durch ein Passwort geschützt ist. Er braucht kein Konto und kein Internet.
+
+Die Identität, die Sie wählen, ist der Administrator dieses Sektar.
+
+### Wo Ihre Dokumente liegen
+
+Jede Identität hat ihren eigenen Ordner und ihre eigenen Dokumente. <Planned />
+
+```
+settings.json     Einstellungen, die für jede Identität gelten
+local.key         der lokale Schlüssel, mit Ihrem Passwort verschlüsselt
+local/            die lokale Identität
+0x…/              eine Renown-Identität, nach ihrer Adresse
+```
+
+Jeder Identitätsordner enthält `.ph`, den Speicher selbst, und `backups`. Er enthält außerdem eine Kopie Ihres öffentlichen Profils, damit Sektar Ihren Namen auch offline anzeigen kann.
+
+In `.ph` liegt auch, was Ihre Automatisierungen aufbewahren: ihre Downloads und der Schlüssel, der Ihre verbundenen Konten schützt. Eine Kopie des Ordners einer Identität kann also diese Konten nutzen und braucht die Sorgfalt, die Sie einem Passwort geben würden. <Planned />
+
+Wenn Sie die Renown-Identität wechseln, gelangen Sie zu den Dokumenten dieser Identität. Wenn Sie den lokalen Schlüssel ersetzen, bleibt Ihre Identität erhalten; wenn Sie das Passwort vergessen, ersetzen Sie also den Schlüssel.
+
+Das Passwort schützt den Schlüssel, nicht Ihre Dokumente, die auf dem Datenträger nicht verschlüsselt sind.
+
+Der erste Bildschirm zeigt, in welchem Ordner Ihre Dokumente liegen, und Sie können ihn dort ändern. Am besten nehmen Sie keinen Ordner, der synchronisiert wird, etwa OneDrive oder iCloud Drive: Eine laufende Datenbank kann dort beschädigt werden. Wenn der Ordner auf einem Laufwerk liegt, das abgezogen wurde, sagt Sektar das und startet nicht mit einem leeren.
+
+### Sektar schließen
+
+Wenn Sie das Fenster schließen, läuft Sektar im Infobereich weiter, damit Ihre Automatisierungen weitermachen. Zum Beenden wählen Sie Beenden im Symbol im Infobereich oder setzen unten `window.closeQuits`. Sektar schließt zuerst seine Datenbanken, was normalerweise ein bis zwei Sekunden dauert, sodass beim nächsten Start nichts zu reparieren ist. <Planned />
+
+### Einstellungen
+
+`settings.json` gilt für jede Identität, und Sektar liest sie beim Start. Alles darin ist optional. <Planned />
+
+| Einstellung | Was sie bewirkt | Wenn Sie sie weglassen |
+| --- | --- | --- |
+| `memory.mainMb` | Arbeitsspeicher für Sektar selbst | Aus dem Arbeitsspeicher Ihres Computers abgeleitet |
+| `memory.workflowWorkerMb` | Arbeitsspeicher für jede Automatisierung | Aus dem Arbeitsspeicher Ihres Computers abgeleitet |
+| `memory.pgliteWorkerMb` | Arbeitsspeicher für jeden Datenbank-Worker | Die Vorgabe von Sektar |
+| `concurrency.workflowRuns` | Automatisierungen, die gleichzeitig laufen | Die Vorgabe von Sektar |
+| `renown.url` | Die Renown-Instanz, die verwendet wird | Die offizielle |
+| `renown.switchboardUrl` | Das Switchboard dieser Instanz | Aus `renown.url` ermittelt |
+| `registryUrl` | Woher Add-ons kommen | Die Vorgabe von Sektar |
+| `logLevel` | Wie viel in die Protokolle geschrieben wird | `info` |
+| `startupTimeoutSeconds` | Wie lange Sektar zum Starten brauchen darf | 180 |
+| `automations` | Auf `false` setzen, um mit ausgeschalteten Automatisierungen zu starten, falls eine verhindert, dass Sektar startet | `true` |
+| `telemetry.diagnostics` | Diagnosedaten, die auf Ihrem Computer bleiben | `true` |
+| `telemetry.errorReports` | Fehlerberichte, die an uns gesendet werden | `false` |
+| `window.closeQuits` | Das Schließen des Fensters beendet Sektar | `false` |
+
+Anmeldung, Ports und Geheimnisse lassen sich hier nicht festlegen. Eine `settings.json`, die nicht gelesen werden kann, verhindert den Start von Sektar, und es sagt Ihnen, warum.
+
+### Telemetrie
+
+Nichts verlässt Ihren Computer, es sei denn, Sie schalten `telemetry.errorReports` ein. <Planned />
+
+Diagnosedaten bleiben auf Ihrem Computer, in `.ph/telemetry`, sodass Sie sie ansehen oder uns schicken können, wenn etwas schiefgeht. Schalten Sie sie mit `telemetry.diagnostics` aus.
+
+### Portle einrichten
+
+<Placeholder>Ihr Sektar von Ihren anderen Geräten aus über einen Portle-Tunnel erreichen.</Placeholder>
+
+### Sicherungen einrichten
+
+<Placeholder>Was Sie sichern sollten, und verschlüsselte Kopien in der Cloud aufbewahren.</Placeholder>
+
+### Renown einrichten
+
+Um eine andere Renown-Instanz zu verwenden, öffnen Sie Erweitert auf dem ersten Bildschirm oder setzen Sie `renown.url` in `settings.json`. Ihre Dokumente bleiben, wo sie sind, weil der Ordner Ihrer Adresse folgt. <Planned />
+
+<Placeholder>Eine eigene Renown-Instanz betreiben.</Placeholder>
+
+### Integrationen einrichten
+
+<Placeholder>Gmail, Google Kalender und andere Konten verbinden und den KI-Agenten einrichten.</Placeholder>
+
+## Sektar Cloud
+
+<Placeholder>Wie Sie einen Einladungscode erhalten, Ihre Adresse, und was passiert, wenn eine Lizenz endet.</Placeholder>
+
+## Selbst gehostetes Sektar
+
+<Placeholder>Was Sie brauchen, welche Einstellungen es kennt, und wie Sie es aktualisieren und Ihre Daten umziehen.</Placeholder>
+
+### Portle einrichten
+
+<Placeholder>Ihren Server von Ihren anderen Geräten aus über einen Portle-Tunnel erreichen.</Placeholder>
+
+### Sicherungen einrichten
+
+<Placeholder>Was Sie sichern sollten: die Datenbank und das Datenvolume.</Placeholder>
+
+### Renown einrichten
+
+<Placeholder>Anmelden, wenn Sektar startet, wer der Administrator ist, was ein Identitätswechsel mit Ihren Dokumenten macht, und eine Renown-Instanz wählen oder betreiben.</Placeholder>
+
+### Integrationen einrichten
+
+<Placeholder>Ihren eigenen Google-Client einrichten, Konten verbinden und den KI-Agenten einrichten.</Placeholder>

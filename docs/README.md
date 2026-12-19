@@ -40,6 +40,9 @@ useful background, not a source for these pages.
 1. Add `docs/<slug>.mdx`, with a `# Title` first.
 2. List it in `lib/docs.ts`. That list drives the navigation, the sitemap and the
    metadata. Set `preliminary: true` while it is unfinished.
+3. Add the German page as `docs/de/<slug>.mdx` (formal "Sie"), and its title and
+   description as `de` in the `lib/docs.ts` entry. Until the file exists, `/de`
+   shows the English page with a note, so a page can ship before its German.
 
 In a page you can use `<Planned />` and `<Placeholder>`. Markdown tables become
 the design system's table, stacked on a phone, and each `##` heading gets a link

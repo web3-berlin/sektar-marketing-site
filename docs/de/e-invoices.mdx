@@ -1,0 +1,76 @@
+{/*
+  German translation of docs/e-invoices.mdx; the English page is the source, and
+  the <Planned /> marks are the same. Planned on 2026-12-19 from
+  docs/superpowers/specs/2026-12-19-e-invoices-zugferd-design.md in sektar.
+  Checked on 2026-12-19 against sektar's feat/e-invoices-zugferd branch: read from
+  the code and its tests, not run in the app. Not released yet, so every behaviour
+  stays marked. The legal dates are the law, not planned.
+  Where this page and the product disagree: docs/GAPS.md.
+*/}
+
+# E-Rechnungen
+
+Eine E-Rechnung ist eine Rechnung, die ein Computer lesen kann. Sektar erstellt deutsche E-Rechnungen im ZUGFeRD-Format: ein PDF, das aussieht wie Ihre Rechnung, mit den Rechnungsdaten darin. Ihr Kunde kann das PDF wie jedes andere öffnen, und seine Software liest die Daten. <Planned />
+
+Deutsche Unternehmen müssen E-Rechnungen empfangen können. Sie müssen sie ab dem 1. Januar 2027 an andere deutsche Unternehmen senden, wenn ihr Umsatz im Vorjahr über 800.000 € lag, und ab dem 1. Januar 2028 alle.
+
+Alles geschieht auf Ihrem Computer, in Ihrem Browser. Sektar erstellt die Datei auf Ihrem Computer; nichts wird irgendwohin gesendet. <Planned />
+
+## Wann Sektar eine E-Rechnung anbietet
+
+Sektar entscheidet für jede Rechnung, die Sie versenden, anhand der Länder von Verkäufer und Käufer. <Planned />
+
+| Verkäufer an Käufer | Was Sektar tut |
+| --- | --- |
+| Deutschland an Deutschland | Die E-Rechnung ist die Hauptaktion. <Planned /> |
+| Deutschland an das Ausland | Die E-Rechnung wird als Zusatz angeboten. <Planned /> |
+| Belgien an Belgien | Die Peppol-Prüfungen bleiben, wie sie sind, und die E-Rechnung wird als Zusatz angeboten. <Planned /> |
+| Alle anderen | Die E-Rechnung wird als Zusatz angeboten. <Planned /> |
+
+Sie können das mit der [Einstellung E-Rechnungen](#die-einstellung-e-rechnungen) ändern.
+
+## E-Rechnung herunterladen
+
+Wählen Sie bei einer ausgestellten Rechnung **E-Rechnung herunterladen**, um das ZUGFeRD-PDF zu erhalten. Wählen Sie **Nur XML**, um nur die Rechnungsdaten zu erhalten, die Sie zusammen mit Ihrem eigenen PDF versenden. <Planned />
+
+Für einen Entwurf können Sie keine E-Rechnung herunterladen. Stellen Sie die Rechnung zuerst aus. Eine stornierte Rechnung hat keine E-Rechnung. <Planned />
+
+Solange der Bereich **Bereit für die E-Rechnung** Fehler zeigt, sind beide Schaltflächen gesperrt. Beheben Sie die Fehler, dann funktionieren sie wieder. Zeigt der Bereich stattdessen die Peppol-Prüfungen, sagen die Schaltflächen, was die E-Rechnung noch braucht. <Planned />
+
+Die E-Rechnung bleibt so, wie Sie sie ausgestellt haben: Zahlungen, die Sie später erfassen, ändern sie nicht. <Planned />
+
+Das PDF sieht aus wie Ihre gedruckte Rechnung. Die gedruckte Rechnung zeigt auch Ihre Steuernummer. <Planned />
+
+## Bereit für die E-Rechnung
+
+Dieser Bereich listet auf, was fehlt oder falsch ist, bevor die Rechnung eine E-Rechnung sein kann. Bei den Rechnungen, die ein deutscher Verkäufer versendet, ersetzt er den Bereich Bereit für Peppol, es sei denn, die Einstellung E-Rechnungen steht auf **Aus**. Alle anderen behalten den Bereich Bereit für Peppol. <Planned />
+
+Er zeigt die deutschen Regeln: <Planned />
+
+- Ihre USt-IdNr. oder Ihre Steuernummer; bei innergemeinschaftlichen Lieferungen und Ausfuhren Ihre USt-IdNr.
+- ein Fälligkeitsdatum oder Zahlungsbedingungen
+
+Er warnt auch, wenn die Rechnung kein Leistungsdatum und keinen Leistungszeitraum hat. Die Warnung sperrt den Download nicht. <Planned />
+
+Die Peppol-Hinweise, etwa eine Käuferreferenz oder eine Peppol-Adresse, erscheinen nur, wenn die Peppol-Prüfungen gelten. <Planned />
+
+## Steuernummer
+
+Deutsche Freiberufler und Kleinunternehmen haben oft eine Steuernummer und keine USt-IdNr. Tragen Sie die **Steuernummer** beim Verkäufer ein, und Sektar setzt sie auf die E-Rechnung und die gedruckte Rechnung. <Planned />
+
+Das Feld erscheint bei deutschen Verkäufern und bei jedem Verkäufer, bei dem es ausgefüllt ist. <Planned />
+
+## Die Einstellung E-Rechnungen
+
+Die Einstellung **E-Rechnungen** unter **Einstellungen → E-Rechnungen** ändert, wann Sektar eine E-Rechnung anbietet. <Planned />
+
+- **Automatisch:** was die Tabelle oben sagt. Das ist die Vorgabe. <Planned />
+- **Immer:** Die E-Rechnung ist die Hauptaktion bei jeder Rechnung, die Sie versenden. <Planned />
+- **Aus:** Sektar zeigt keine Aktionen für E-Rechnungen. <Planned />
+
+## Was Sektar noch nicht kann
+
+- Rechnungen über Peppol senden, auch zwischen belgischen Unternehmen. Sektar prüft sie nur.
+- XRechnung, das Format, das deutsche öffentliche Stellen verlangen.
+- Die Regeln Portugals für Rechnungssoftware.
+- Lastschrift als Zahlungsart einer E-Rechnung.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRenown, useRenownAuthAsync } from "@powerhousedao/reactor-browser/renown";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import {
   answers,
@@ -36,7 +37,8 @@ const CLOUD_START_WAIT_MS = 5 * 60 * 1000;
  * session cookie the server renders the header from).
  *
  * `?want=vetra` opens on Sektar cloud, and `?env=` is a deep link to an
- * environment.
+ * environment. The texts it writes are in the page's language
+ * (messages/<lang>.json).
  *
  * Renders nothing; it binds once and repaints when the Renown session changes.
  */
@@ -66,8 +68,10 @@ function readFlag(): { env: string | null } | null {
 export function LoginController() {
   const auth = useRenownAuthAsync();
   const renown = useRenown();
+  const t = useTranslations();
   const authRef = useRef(auth);
   const renownRef = useRef(renown);
+  const tRef = useRef(t);
   const api = useRef<{
     paint: (user: User | null) => void;
     showWhere: (user: User) => void;
@@ -86,12 +90,15 @@ export function LoginController() {
   useEffect(() => {
     authRef.current = auth;
     renownRef.current = renown;
+    tRef.current = t;
   });
 
   /* ---------------------------------------------------------- bind once */
   useEffect(() => {
     const panel = document.getElementById("site-login");
     if (!panel) return;
+    // The page's language doesn't change while it is open.
+    const t = tRef.current;
     const $ = <T extends Element = HTMLElement>(selector: string) =>
       panel.querySelector(selector) as T;
     let pending: { user: User; env: Environment; keep: boolean } | null = null;
@@ -141,12 +148,19 @@ export function LoginController() {
       const stepEl = busyStep();
       stepEl.querySelectorAll(".site-setup, .site-setup__host, .site-setup__footer, .site-setup__status").forEach((el) => el.remove());
       stepEl.querySelector<HTMLElement>(".site-busy")!.hidden = false;
-      stepEl.querySelector<HTMLElement>(".sk-modal__title")!.textContent = "One moment";
+      stepEl.querySelector<HTMLElement>(".sk-modal__title")!.textContent = t("Verbatim.login.oneMoment");
+    }
+    /** A setup step's text in the page's language. */
+    function stepText(s: StepState) {
+      return {
+        label: t(`Login.steps.${s.id}`),
+        sub: s.id === "reserved" || s.id === "download" ? t(`Login.stepNotes.${s.id}`) : s.sub,
+      };
     }
     function renderSetup(steps: StepState[], start: number, host: string | null) {
       const stepEl = busyStep();
       const title = stepEl.querySelector<HTMLElement>(".sk-modal__title")!;
-      title.textContent = "Setting up your Sektar";
+      title.textContent = t("Login.settingUpTitle");
       stepEl.querySelector<HTMLElement>(".site-busy")!.hidden = true;
       let hostEl = stepEl.querySelector<HTMLElement>(".site-setup__host");
       let list = stepEl.querySelector<HTMLOListElement>("ol.site-setup");
@@ -159,8 +173,7 @@ export function LoginController() {
         list.className = "site-setup";
         const footer = document.createElement("p");
         footer.className = "site-setup__footer";
-        footer.textContent =
-          "Usually about 3 minutes. You can close this: it stays listed under “On this device”.";
+        footer.textContent = t("Login.setupFooter");
         // One polite live region for the whole checklist: it holds only the
         // current step, so a poll that changes nothing announces nothing.
         const status = document.createElement("p");
@@ -170,7 +183,8 @@ export function LoginController() {
         title.after(hostEl, status, list, footer);
       }
       const announce = stepEl.querySelector<HTMLElement>(".site-setup__status")!;
-      const now = steps.find((s) => s.current);
+      const current = steps.find((s) => s.current);
+      const now = current && stepText(current);
       const said = now ? `${now.label}${now.sub ? `: ${now.sub}` : ""}` : "";
       announce.dataset.say = said;
       // A live region only announces changes made after it is in the DOM: the
@@ -185,17 +199,18 @@ export function LoginController() {
       hostEl!.hidden = !host;
       list.textContent = "";
       for (const s of steps) {
+        const { label: text, sub: note } = stepText(s);
         const li = document.createElement("li");
         li.className = s.done ? "is-done" : s.current ? "is-current" : "";
         if (s.current) li.setAttribute("aria-current", "step");
         const label = document.createElement("span");
         label.className = "site-setup__label";
-        label.textContent = s.label;
+        label.textContent = text;
         li.append(label);
-        if (s.sub) {
+        if (note) {
           const sub = document.createElement("span");
           sub.className = "site-setup__sub";
-          sub.textContent = s.sub;
+          sub.textContent = note;
           li.append(sub);
         }
         if (s.done && s.doneAt !== null) {
@@ -239,15 +254,15 @@ export function LoginController() {
       const cloud = kind === "vetra";
       invite.hidden = !cloud;
       const { prefix, suffix } = cloudAffixes();
-      $("[data-site-where-label]").textContent = cloud ? "Environment name" : "Your address";
+      $("[data-site-where-label]").textContent = cloud
+        ? t("Login.environmentName")
+        : t("Verbatim.login.yourAddress");
       $("[data-site-prefix]").textContent = cloud ? prefix : "https://app.";
       const suffixEl = $("[data-site-suffix]");
       suffixEl.hidden = !cloud || !suffix;
       suffixEl.textContent = suffix;
       $<HTMLInputElement>("[data-site-where-input]").placeholder = cloud ? "marit" : "marit.studio";
-      $("[data-site-where-hint]").textContent = cloud
-        ? "The name of your environment, from the email you got when it was created. Or paste the full link."
-        : "The address you chose when you set up the tunnel. Or paste the full link.";
+      $("[data-site-where-hint]").textContent = cloud ? t("Login.cloudHint") : t("Login.addressHint");
       preview();
     }
     function typed() {
@@ -258,7 +273,7 @@ export function LoginController() {
       const el = $("[data-site-preview]");
       el.textContent = "";
       if (env) {
-        el.appendChild(document.createTextNode("Opens "));
+        el.appendChild(document.createTextNode(`${t("Login.opens")} `));
         const b = document.createElement("b");
         b.textContent = env.url;
         el.appendChild(b);
@@ -275,13 +290,14 @@ export function LoginController() {
         `<span class="sk-icon-tile sk-icon-tile--sm${cloud ? "" : " sk-icon-tile--forest"}"><svg class="sk-icon"><use href="#${cloud ? "i-sync" : "i-dashboard"}"/></svg></span>` +
         '<span style="min-width:0"><span class="site-env__name"></span><span class="site-env__url" style="display:block"></span></span>' +
         '<svg class="sk-icon"><use href="#i-arrow-right"/></svg>';
-      button.querySelector(".site-env__name")!.textContent = `${cloud ? "Sektar cloud" : "My computer"} · ${env.name}`;
+      button.querySelector(".site-env__name")!.textContent =
+        `${cloud ? t("Verbatim.login.cloud") : t("Verbatim.login.myComputer")} · ${env.name}`;
       button.querySelector(".site-env__url")!.textContent = env.url;
       button.addEventListener("click", () => go(user, env, true));
       const drop = document.createElement("button");
       drop.type = "button";
       drop.className = "sk-btn sk-btn--ghost sk-btn--icon sk-btn--sm";
-      drop.setAttribute("aria-label", `Forget ${env.url}`);
+      drop.setAttribute("aria-label", t("Login.forget", { url: env.url }));
       drop.innerHTML = '<svg class="sk-icon"><use href="#i-close"/></svg>';
       drop.addEventListener("click", () => {
         forget(user.did, env.url);
@@ -327,13 +343,13 @@ export function LoginController() {
     }
 
     function navigate(env: Environment) {
-      busy(`Opening ${new URL(env.url).hostname}…`);
+      busy(t("Login.opening", { host: new URL(env.url).hostname }));
       location.assign(env.url);
     }
     function down(env: Environment) {
       $("[data-site-down-host]").textContent = new URL(env.url).hostname;
       $('[data-step="down"] .sk-modal__title').textContent =
-        env.kind === "vetra" ? "Your cloud isn't answering" : "Your computer isn't answering";
+        env.kind === "vetra" ? t("Login.cloudDown") : t("Verbatim.login.computerDown");
       step("down");
     }
     function go(user: User, env: Environment, keep: boolean) {
@@ -342,7 +358,7 @@ export function LoginController() {
       pending = { user, env, keep };
       if (keep) remember(user.did, env);
       const host = new URL(env.url).hostname;
-      busy(`Looking for ${host}…`);
+      busy(t("Login.lookingFor", { host }));
       if (env.kind !== "vetra") {
         void answers(env.url).then((ok) => {
           if (stale()) return; // a retry, or the person went elsewhere
@@ -361,7 +377,7 @@ export function LoginController() {
           const up = await answers(env.url);
           if (stale()) return;
           if (!up) return down(env);
-          busy(`${host} is starting… ${elapsed(start)}`);
+          busy(t("Login.starting", { host, time: elapsed(start) }));
           await sleep(CLOUD_POLL_MS / 2);
           if (stale()) return;
         }
@@ -381,12 +397,12 @@ export function LoginController() {
     async function startCloud(user: User, code: string) {
       const mine = ++run;
       const stale = () => run !== mine;
-      busy("Setting up your Sektar…");
+      busy(t("Login.settingUp"));
       try {
         const AFTER_REDEEM = { ...NOTHING, redeemed: true };
         const bearer = await directoryBearer();
         if (stale()) return;
-        if (!bearer) return fail("Your sign-in expired. Sign in again, then use your code.");
+        if (!bearer) return fail(t("Login.signInExpired"));
         // What the person had before: the directory's list and this browser's.
         const before = [
           ...knownEnvs(user.did).map((e) => e.url),
@@ -397,7 +413,7 @@ export function LoginController() {
           await redeemCloud(code, bearer);
         } catch (err) {
           if (stale()) return;
-          return fail(`That code didn't work: ${err instanceof Error ? err.message : String(err)}`);
+          return fail(t("Login.codeFailed", { error: err instanceof Error ? err.message : String(err) }));
         }
         if (stale()) return;
         const start = Date.now();
@@ -431,9 +447,9 @@ export function LoginController() {
           await sleep(CLOUD_POLL_MS);
           if (stale()) return;
         }
-        fail("Your Sektar is still starting. Come back in a few minutes: it will be listed here.");
+        fail(t("Login.stillStarting"));
       } catch (err) {
-        if (!stale()) fail(`Setting up your Sektar failed: ${err instanceof Error ? err.message : String(err)}`);
+        if (!stale()) fail(t("Login.setupFailed", { error: err instanceof Error ? err.message : String(err) }));
       }
     }
     function onInvite(e: SubmitEvent) {
@@ -452,7 +468,7 @@ export function LoginController() {
       const target = e.target as HTMLElement;
       if (target.closest("[data-site-renown]")) {
         const a = authRef.current;
-        busy("Taking you to Renown…");
+        busy(t("Login.toRenown"));
         // The return lands back here; resume then.
         try {
           sessionStorage.setItem(RETURN_FLAG, JSON.stringify({ env: deepLink.current }));
@@ -490,9 +506,7 @@ export function LoginController() {
       input.closest(".sk-field")?.classList.toggle("sk-field--error", !env);
       if (!env) {
         $("[data-site-where-hint]").textContent =
-          kind === "vetra"
-            ? "Use letters, digits and dashes, like marit. Or paste the full link."
-            : "That doesn't look like an address. Use something like marit.studio, or paste the full link.";
+          kind === "vetra" ? t("Login.badName") : t("Login.badAddress");
         input.focus();
         return;
       }
@@ -501,14 +515,19 @@ export function LoginController() {
 
     const form = $<HTMLFormElement>("[data-site-where]");
     const input = $<HTMLInputElement>("[data-site-where-input]");
-    const invite = inviteForm(form);
+    const invite = inviteForm(form, {
+      label: t("Login.inviteCode"),
+      hint: t("Login.inviteHint"),
+      start: t("Login.startCloud"),
+      or: t("Login.orOpenOne"),
+    });
     panel.addEventListener("click", onPanelClick);
     form.addEventListener("submit", onSubmit);
     invite.addEventListener("submit", onInvite);
     input.addEventListener("input", preview);
 
     api.current = { paint, showWhere, go, busy, fail };
-    if (returning.current) busy("Checking your sign-in…");
+    if (returning.current) busy(t("Verbatim.login.checking"));
 
     return () => {
       run++; // an unmounted controller's in-flight runs stop
@@ -556,8 +575,7 @@ export function LoginController() {
         else site.showWhere(signedIn);
       } else {
         site.fail(
-          authRef.current.error?.message ??
-            "Renown didn't confirm the sign-in. Try again, and approve the site when Renown asks.",
+          authRef.current.error?.message ?? tRef.current("Login.notConfirmed"),
         );
       }
     };
@@ -586,19 +604,26 @@ export function LoginController() {
  * "Have an invite code?": shown on Sektar cloud, above the address form. The
  * page's markup is the design system's, verbatim, so the site adds it here.
  */
-function inviteForm(where: HTMLFormElement): HTMLFormElement {
+function inviteForm(
+  where: HTMLFormElement,
+  text: { label: string; hint: string; start: string; or: string },
+): HTMLFormElement {
   const form = document.createElement("form");
   form.className = "site-where";
   form.noValidate = true;
   form.hidden = true;
   form.innerHTML = `
     <div class="sk-field">
-      <label class="sk-label" for="site-invite-input">Invite code</label>
+      <label class="sk-label" for="site-invite-input"></label>
       <input id="site-invite-input" class="sk-input" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="vetra-…">
-      <p class="sk-hint">New here? Your code gives you your own Sektar in the cloud, set up in a few minutes.</p>
+      <p class="sk-hint"></p>
     </div>
-    <div class="sk-modal__footer sk-mt-4"><button class="sk-btn sk-btn--primary" type="submit">Start my cloud Sektar</button></div>
-    <p class="site-divider">or open one you have</p>`;
+    <div class="sk-modal__footer sk-mt-4"><button class="sk-btn sk-btn--primary" type="submit"></button></div>
+    <p class="site-divider"></p>`;
+  form.querySelector("label")!.textContent = text.label;
+  form.querySelector(".sk-hint")!.textContent = text.hint;
+  form.querySelector("button")!.textContent = text.start;
+  form.querySelector(".site-divider")!.textContent = text.or;
   where.parentElement?.insertBefore(form, where);
   return form;
 }

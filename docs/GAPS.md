@@ -106,3 +106,15 @@ Planned on 2026-12-19. The page `vat` was written first; the code is on
 | VAT country | Planned, not released: Germany or Belgium decides the rates, the starting rate, the New invoice form, the VAT on new expenses and the legal mentions. Books without a country follow Belgium | `sektar` spec, goals 1, 2, 4 |
 | Settings → VAT | Planned, not released: **Country** and **Rates**, filled in from the country and editable, with **Use the country's rates** | `sektar` spec, goal 3 |
 | German legal mentions | Planned, not released: the UStG mentions for reverse charge, intra-community supply, export, outside the scope, exempt and the small-business rule | `sektar` spec, goal 5 |
+
+## Languages
+
+Planned on 2026-12-19. The page `languages` was written first, in English and
+German; the code is on `sektar`'s `feat/i18n` branch and not released. The spec
+is `docs/superpowers/specs/2026-12-19-i18n-app-design.md` in `sektar`.
+
+| Gap | Today | Where |
+| --- | --- | --- |
+| Language setting | Planned, not released: **Settings → Language** with English and Deutsch, which changes the screens without a reload and replaces the browser's language | `sektar` spec, goals 1, 2 |
+| Default from the browser | Planned, not released: the first start uses the browser's language, German or else English | `sektar` spec, goal 2 |
+| Printed invoices | Planned, not released: they stay in their own language whatever the screens use | `sektar` spec, goal 3 |
